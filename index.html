@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff007f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="iPhone 18 Booking" />
+  <title>YES Queensbay Mall iPhone 18 Pro Series Booking</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192x192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <img src="./logo.png" alt="YES Logo" class="brand-logo" />
+        <div class="brand-titles">
+          <h1>YES Queensbay Mall iPhone 18 Pro Series Booking</h1>
+          <p class="subtitle">Tablet Landscape Retail Booking &amp; Customer Follow-Up Console (Offline Local Storage)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="offlineBadge" class="status-pill offline-pill">Offline Ready</span>
+        <button type="button" id="installBtn" class="btn btn-accent hidden">Install App</button>
+        <button type="button" id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+        <button type="button" id="clearAllBtn" class="btn btn-danger-outline">Reset All</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="card form-panel" aria-label="Booking Form">
+        <div class="panel-header">
+          <h2 id="formTitle">New Customer Booking</h2>
+          <button type="button" id="cancelEditBtn" class="btn btn-ghost hidden">Cancel Edit</button>
+        </div>
+
+        <form id="bookingForm" autocomplete="off">
+          <input type="hidden" id="editingId" value="" />
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="bookingDate">1. Date <span class="req">*</span></label>
+              <input type="date" id="bookingDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customerName">2. Customer Name <span class="req">*</span></label>
+              <input type="text" id="customerName" placeholder="e.g. Ahmad Zaki" required />
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="phoneModel">3. Phone Model <span class="req">*</span></label>
+              <select id="phoneModel" required>
+                <option value="iPhone 18 Pro">iPhone 18 Pro</option>
+                <option value="iPhone 18 ProMax">iPhone 18 ProMax</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneColor">4. Color <span class="req">*</span></label>
+              <select id="phoneColor" required>
+                <option value="Burgundy">Burgundy</option>
+                <option value="Silver">Silver</option>
+                <option value="Glacier Blue">Glacier Blue</option>
+                <option value="Black">Black</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneStorage">5. Storage <span class="req">*</span></label>
+              <select id="phoneStorage" required>
+                <option value="256GB">256GB</option>
+                <option value="512GB">512GB</option>
+                <option value="1TB">1TB</option>
+                <option value="2TB">2TB</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="phoneNumber">6. Phone Number <span class="req">*</span></label>
+              <input
+                type="tel"
+                id="phoneNumber"
+                placeholder="e.g. 012-345 6789 or 60123456789"
+                required
+              />
+              <small class="hint">Auto-formatted for WhatsApp (defaults 01x &rarr; 601x)</small>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingStatus">7. Status <span class="req">*</span></label>
+              <select id="bookingStatus" required>
+                <option value="pending pickup">Pending Pickup (Yellow)</option>
+                <option value="cancelled">Cancelled (Red)</option>
+                <option value="no answer">No Answer (Dark Grey)</option>
+                <option value="waiting stock">Waiting Stock (No Color)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="whatsapp-preview-bar">
+            <span>8. WhatsApp Link Preview:</span>
+            <code id="waPreviewText">Enter phone number above</code>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn btn-primary">Save Booking</button>
+            <button type="reset" id="resetFormBtn" class="btn btn-secondary">Clear Fields</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card table-panel" aria-label="Booking List">
+        <div class="stats-bar">
+          <div class="stat-chip">
+            <span class="stat-label">Total Bookings</span>
+            <strong id="statTotal">0</strong>
+          </div>
+          <div class="stat-chip stat-yellow">
+            <span class="stat-label">Pending Pickup</span>
+            <strong id="statPending">0</strong>
+          </div>
+          <div class="stat-chip stat-red">
+            <span class="stat-label">Cancelled</span>
+            <strong id="statCancelled">0</strong>
+          </div>
+          <div class="stat-chip stat-grey">
+            <span class="stat-label">No Answer</span>
+            <strong id="statNoAnswer">0</strong>
+          </div>
+          <div class="stat-chip stat-plain">
+            <span class="stat-label">Waiting Stock</span>
+            <strong id="statWaiting">0</strong>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search name, phone, model, color, storage..."
+          />
+          <select id="filterStatus" class="filter-select" aria-label="Filter by Status">
+            <option value="ALL">All Statuses</option>
+            <option value="pending pickup">Pending Pickup</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="no answer">No Answer</option>
+            <option value="waiting stock">Waiting Stock</option>
+          </select>
+          <select id="filterModel" class="filter-select" aria-label="Filter by Model">
+            <option value="ALL">All Models</option>
+            <option value="iPhone 18 Pro">iPhone 18 Pro</option>
+            <option value="iPhone 18 ProMax">iPhone 18 ProMax</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="bookingTable">
+            <thead>
+              <tr>
+                <th>1. Date</th>
+                <th>2. Name</th>
+                <th>3. Phone Model</th>
+                <th>4. Color</th>
+                <th>5. Storage</th>
+                <th>6. Phone Number</th>
+                <th>7. Status</th>
+                <th>8. WhatsApp</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookingTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state hidden">
+            No bookings recorded yet. Use the form on the left to add an iPhone 18 Pro Series booking.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
